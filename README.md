@@ -5,6 +5,8 @@ It reports a verdict and the reference sentence used as evidence for each claim.
 
 ## Run it
 
+Requires Python 3.10+. No dependencies.
+
 ```console
 python -m grounded --reference examples/policy.txt --answer examples/answer_mixed.txt
 ```
@@ -48,8 +50,14 @@ the unsupported and supported thresholds.
 - Compound claims joined by “and” or commas stay together, which can blur
   evidence and verdicts.
 - Sentence splitting has edge cases around abbreviations and punctuation.
-- The thresholds are simple fixed rules and have not been tuned beyond a small
-  set of examples.
+- The thresholds are hand-picked fixed values. I deliberately did not tune them
+  to the examples, to avoid overfitting to my own test cases, so they are
+  untested beyond these few examples.
+- Contradiction is fragile at the threshold. “Digital goods can also be
+  refunded” scores exactly 0.50 overlap, right at the 0.5 negation-check
+  threshold. One extra word would push it below, and it would come out as
+  “partial” instead of “contradicted”. The claim still gets flagged, but for
+  the wrong reason.
 
 ## What I’d change
 
@@ -59,4 +67,22 @@ statements. Keep the number check as a hard rule on top.
 
 ## How I used Codex
 
-<!-- TODO: Fill in what Codex proposed, what I pushed back on, and why. -->
+I wrote a plan (`PLAN.md`) and rules (`AGENTS.md`), and asked Codex to review the
+plan before writing any code. It suggested six changes:
+
+- **Accepted:** Numbers must appear in the matched evidence sentence, not
+  anywhere in the reference. “Non-refundable” is tokenized as “non” plus
+  “refundable” so substring matching cannot hide the negation. The
+  required-facts stretch goal was dropped to fit the hour.
+- **Pushed back:** Codex questioned whether the 0.3 / 0.6 thresholds fit the
+  examples. I said not to tune them, because tuning thresholds on my own three
+  cases would be overfitting.
+- **Simplified:** Instead of precise rules for splitting on “, and”, claims
+  split only at sentence ends and “;”, with compound sentences listed as a
+  known limitation.
+
+**Checking its work:** Codex's first test attempts could not start Python in
+its workspace. When I ran them locally, 0 tests ran because `tests/__init__.py`
+was missing. After I added it and tightened the mixed test to assert the exact
+verdicts, Codex reran the suite successfully: 5 tests, 1 expected failure.
+Running the CLI exposed the 0.50 threshold fragility described above.
