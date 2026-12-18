@@ -7,6 +7,8 @@ import streamlit as st
 
 from grounded.checker import check
 
+st.set_page_config(layout="wide")
+
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = {
@@ -32,7 +34,6 @@ def verdict_color(verdict: str) -> str:
     }.get(verdict, "")
 
 
-st.set_page_config(page_title="Grounded-or-Not", page_icon="🧾", layout="wide")
 st.title("Grounded-or-Not Checker")
 st.caption("Compare answer claims with a reference document.")
 
@@ -69,8 +70,8 @@ if st.button("Check", type="primary"):
             use_container_width=True,
             hide_index=True,
             column_config={
-                "claim": st.column_config.TextColumn("claim", width="medium"),
-                "verdict": st.column_config.TextColumn("verdict", width="small"),
+                "claim": st.column_config.TextColumn("claim", width="large"),
+                "verdict": st.column_config.TextColumn("verdict", width="medium"),
                 "reason": st.column_config.TextColumn("reason", width="large"),
                 "score": st.column_config.TextColumn("score", width="small"),
                 "evidence": st.column_config.TextColumn("evidence", width="medium"),
