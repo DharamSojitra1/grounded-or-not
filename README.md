@@ -18,6 +18,13 @@ py -m unittest -v
 python -m unittest -v
 ```
 
+## Live demo
+
+[Open the live demo](#) (link placeholder).
+
+Run the local demo with `streamlit run app.py`. Streamlit is only for the demo;
+the core checker is standard-library-only.
+
 Example output for the mixed answer:
 
 ```text
