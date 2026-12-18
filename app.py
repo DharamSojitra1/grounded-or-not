@@ -51,15 +51,30 @@ if st.button("Check", type="primary"):
         {
             "claim": result.claim,
             "verdict": result.verdict,
-            "score": round(result.score, 2),
-            "evidence": result.evidence or "—",
             "reason": result.reason,
+            "score": f"{result.score:.2f}",
+            "evidence": (
+                "—"
+                if result.verdict == "unsupported" and result.score < 0.3
+                else result.evidence or "—"
+            ),
         }
         for result in results
     ]
     if rows:
         table = pd.DataFrame(rows)
         styled_table = table.style.map(verdict_color, subset=["verdict"])
-        st.dataframe(styled_table, use_container_width=True, hide_index=True)
+        st.dataframe(
+            styled_table,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "claim": st.column_config.TextColumn("claim", width="medium", wrap_text=True),
+                "verdict": st.column_config.TextColumn("verdict", width="small", wrap_text=True),
+                "reason": st.column_config.TextColumn("reason", width="large", wrap_text=True),
+                "score": st.column_config.TextColumn("score", width="small"),
+                "evidence": st.column_config.TextColumn("evidence", width="medium", wrap_text=True),
+            },
+        )
     else:
         st.info("No claims with content words were found in the answer.")
