@@ -93,3 +93,5 @@ its workspace. When I ran them locally, 0 tests ran because `tests/__init__.py`
 was missing. After I added it and tightened the mixed test to assert the exact
 verdicts, Codex reran the suite successfully: 5 tests, 1 expected failure.
 Running the CLI exposed the 0.50 threshold fragility described above.
+
+The original plan and agent rules are in PLAN.md and AGENTS.md.
