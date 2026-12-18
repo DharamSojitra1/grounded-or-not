@@ -69,11 +69,11 @@ if st.button("Check", type="primary"):
             use_container_width=True,
             hide_index=True,
             column_config={
-                "claim": st.column_config.TextColumn("claim", width="medium", wrap_text=True),
-                "verdict": st.column_config.TextColumn("verdict", width="small", wrap_text=True),
-                "reason": st.column_config.TextColumn("reason", width="large", wrap_text=True),
+                "claim": st.column_config.TextColumn("claim", width="medium"),
+                "verdict": st.column_config.TextColumn("verdict", width="small"),
+                "reason": st.column_config.TextColumn("reason", width="large"),
                 "score": st.column_config.TextColumn("score", width="small"),
-                "evidence": st.column_config.TextColumn("evidence", width="medium", wrap_text=True),
+                "evidence": st.column_config.TextColumn("evidence", width="medium"),
             },
         )
     else:
