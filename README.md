@@ -20,7 +20,7 @@ python -m unittest -v
 
 ## Live demo
 
-[Open the live demo](#) (link placeholder).
+[Open the live demo](https://grounded-or-nott.streamlit.app/).
 
 Run the local demo with `streamlit run app.py`. Streamlit is only for the demo;
 the core checker is standard-library-only.
